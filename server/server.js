@@ -7,10 +7,18 @@ import authRoutes from './routes/auth.js';
 import searchRoutes from './routes/search.js';
 
 // Load environment variables
-dotenv.config();
+import path from 'path';
+import { fileURLToPath } from 'url';
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+dotenv.config({ path: path.join(__dirname, '.env') });
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+
+console.log('🔌 Connecting to MongoDB...');
+if (!process.env.MONGODB_URI) {
+    console.warn('⚠️ MONGODB_URI not found in .env file!');
+}
 
 // Middleware
 app.use(cors({

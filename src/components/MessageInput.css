@@ -1,0 +1,202 @@
+.message-input-container {
+    padding: 16px 24px 24px;
+    background: var(--bg-primary);
+    border-top: 1px solid var(--border-color);
+}
+
+.message-input-form {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 12px 16px;
+    transition: all 0.2s ease;
+    flex-wrap: wrap;
+}
+
+.image-preview {
+    width: 100%;
+    margin-bottom: 12px;
+    position: relative;
+    display: inline-block;
+}
+
+.image-preview img {
+    max-height: 200px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+.remove-image {
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.remove-image:hover {
+    background: #ff4444;
+    color: white;
+    border-color: #ff4444;
+}
+
+.input-actions-left {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+}
+
+.attach-btn,
+.research-toggle-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-tertiary);
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    height: 36px;
+    width: 36px;
+    position: relative;
+}
+
+.attach-btn:hover,
+.research-toggle-btn:hover {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+}
+
+.research-toggle-btn.active {
+    color: #4CAF50;
+    background: rgba(76, 175, 80, 0.1);
+}
+
+.research-toggle-btn.active:hover {
+    background: rgba(76, 175, 80, 0.2);
+}
+
+.research-toggle-btn .tooltip-text {
+    visibility: hidden;
+    width: 85px;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    text-align: center;
+    border-radius: 6px;
+    padding: 4px 0;
+    position: absolute;
+    z-index: 10;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    font-size: 11px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.research-toggle-btn:hover .tooltip-text {
+    visibility: visible;
+    opacity: 1;
+}
+
+.message-input-form:focus-within {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px rgba(16, 163, 127, 0.1);
+}
+
+.message-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-primary);
+    font-size: 15px;
+    font-family: inherit;
+    resize: none;
+    max-height: 200px;
+    overflow-y: auto;
+    line-height: 1.5;
+}
+
+.message-input::placeholder {
+    color: var(--text-tertiary);
+}
+
+.send-btn {
+    background: var(--accent-primary);
+    border: none;
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.send-btn:hover:not(:disabled) {
+    background: var(--accent-hover);
+    transform: scale(1.05);
+}
+
+.send-btn:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+.send-btn:disabled {
+    background: var(--bg-tertiary);
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.input-footer {
+    max-width: 800px;
+    margin: 8px auto 0;
+    text-align: center;
+}
+
+.input-footer p {
+    font-size: 12px;
+    color: var(--text-tertiary);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .message-input-container {
+        padding: 12px 16px 16px;
+    }
+
+    .message-input-form {
+        padding: 10px 12px;
+    }
+
+    .message-input {
+        font-size: 14px;
+    }
+
+    .send-btn {
+        width: 32px;
+        height: 32px;
+    }
+}

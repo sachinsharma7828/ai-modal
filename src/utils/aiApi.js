@@ -222,9 +222,10 @@ export async function* generateAIResponseStream(userMessage, conversation = [], 
     }
 
     const endpoints = [
+        import.meta.env.VITE_API_URL ? `${import.meta.env.VITE_API_URL}/search/ai` : null,
         'http://localhost:5000/api/search/ai',
         'http://127.0.0.1:5000/api/search/ai'
-    ];
+    ].filter(Boolean);
 
     let lastBackendError = null;
     for (const endpoint of endpoints) {
